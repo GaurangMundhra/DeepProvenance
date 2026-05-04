@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Analyzing — DeepProvenance</title>
+  <link rel="stylesheet" href="/static/css/style.css" />
+</head>
+<body>
+
+<nav class="nav">
+  <a class="nav-logo" href="/">DeepProvenance</a>
+  <div class="nav-links"><a href="/">Analyze</a><a href="/about">Methodology</a></div>
+</nav>
+
+<div class="analyzing-wrap">
+  <div class="analyzing-orb"></div>
+
+  <div class="analyzing-title">ANALYZING MEDIA</div>
+  <div id="status-text" class="analyzing-status">Initializing pipeline...</div>
+
+  <div class="progress-bar-wrap">
+    <div id="progress-fill" class="progress-bar-fill" style="width:0%"></div>
+  </div>
+  <div id="progress-pct" class="progress-pct">0%</div>
+
+  <ul class="step-list" id="step-list">
+    <li class="step-item" data-step="FrequencyAnalysis">
+      <div class="step-dot"></div> Dual-Stream Frequency Analysis
+    </li>
+    <li class="step-item" data-step="LocalizingTampering">
+      <div class="step-dot"></div> ELA + U-Net Localization
+    </li>
+    <li class="step-item" data-step="ExtractingFingerprints">
+      <div class="step-dot"></div> Contrastive Fingerprint Extraction
+    </li>
+    <li class="step-item" data-step="ExplainabilityMapping">
+      <div class="step-dot"></div> Grad-CAM++ Heatmap Generation
+    </li>
+    <li class="step-item" data-step="MetadataForensics">
+      <div class="step-dot"></div> EXIF Metadata Forensics
+    </li>
+    <li class="step-item" data-step="FusingEvidence">
+      <div class="step-dot"></div> Multi-Evidence Score Fusion
+    </li>
+    <!-- Video-only steps (shown dynamically) -->
+    <li class="step-item" data-step="ExtractingFrames" style="display:none;">
+      <div class="step-dot"></div> Extracting Video Frames
+    </li>
+    <li class="step-item" data-step="ScoringFrames" style="display:none;">
+      <div class="step-dot"></div> Per-Frame Scoring
+    </li>
+    <li class="step-item" data-step="OpticalFlow" style="display:none;">
+      <div class="step-dot"></div> Optical Flow Consistency
+    </li>
+    <li class="step-item" data-step="TemporalLSTM" style="display:none;">
+      <div class="step-dot"></div> Temporal LSTM Detection
+    </li>
+  </ul>
+</div>
+
+<script>
+  const analysisId = "{{ analysis_id }}";
+  const fill   = document.getElementById('progress-fill');
+  const pctEl  = document.getElementById('progress-pct');
+  const status = document.getElementById('status-text');
+  const steps  = document.getElementById('step-list');
+
+  const STEP_LABELS = {
+    "FrequencyAnalysis":     "Running Frequency Analysis...",
+    "LocalizingTampering":   "Localizing Tampered Regions...",
+    "ExtractingFingerprints":"Extracting GAN Fingerprints...",
+    "ExplainabilityMapping": "Generating Grad-CAM++ Heatmaps...",
+    "MetadataForensics":     "Analyzing EXIF Metadata...",
+    "FusingEvidence":        "Fusing Multi-Evidence Scores...",
+    "ExtractingFrames":      "Extracting Video Frames...",
+    "ScoringFrames":         "Scoring Each Frame...",
+    "OpticalFlow":           "Computing Optical Flow...",
+    "TemporalLSTM":          "Running Temporal Detector...",
+    "Initializing":          "Initializing models...",
+    "Done":                  "Analysis complete! Redirecting...",
+    "Error":                 "An error occurred.",
+  };
+
+  const sse = new EventSource(`/progress/${analysisId}`);
+
+  sse.onmessage = function(e) {
+    let data;
+    try { data = JSON.parse(e.data); } catch { return; }
+
+    if (data.step === 'CLOSE') { sse.close(); return; }
+    if (data.step === 'heartbeat') return;
+
+    const pct = data.pct || 0;
+    fill.style.width  = pct + '%';
+    pctEl.textContent = pct + '%';
+    status.textContent = STEP_LABELS[data.step] || data.detail || data.step;
+
+    // Update step list items
+    const allItems = steps.querySelectorAll('.step-item');
+    allItems.forEach(item => {
+      const s = item.dataset.step;
+      if (!s) return;
+      item.style.display = 'flex'; // show all
+      if (s === data.step) {
+        item.className = 'step-item active';
+      } else if (isStepDone(s, data.step, data.pct)) {
+        item.className = 'step-item done';
+      } else {
+        item.className = 'step-item';
+      }
+    });
+
+    if (data.step === 'Done') {
+      setTimeout(() => {
+        window.location.href = `/results/${analysisId}`;
+      }, 800);
+    }
+
+    if (data.step === 'Error') {
+      status.style.color = 'var(--red)';
+      status.textContent = '❌ Error: ' + data.detail;
+    }
+  };
+
+  sse.onerror = function() {
+    sse.close();
+    // Poll for result
+    pollResult();
+  };
+
+  function isStepDone(step, currentStep, pct) {
+    const order = [
+      'Initializing','FrequencyAnalysis','LocalizingTampering',
+      'ExtractingFingerprints','ExplainabilityMapping','MetadataForensics',
+      'FusingEvidence','Done',
+      'ExtractingFrames','ScoringFrames','OpticalFlow','TemporalLSTM',
+    ];
+    return order.indexOf(step) < order.indexOf(currentStep);
+  }
+
+  function pollResult() {
+    const interval = setInterval(async () => {
+      const res = await fetch(`/api/result/${analysisId}`);
+      if (res.status === 200) {
+        clearInterval(interval);
+        window.location.href = `/results/${analysisId}`;
+      }
+    }, 1500);
+  }
+</script>
+
+</body>
+</html>

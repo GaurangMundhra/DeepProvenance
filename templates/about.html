@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Methodology — DeepProvenance</title>
+  <meta name="description" content="Learn about the 5 deep learning techniques used in DeepProvenance for media authenticity detection." />
+  <link rel="stylesheet" href="/static/css/style.css" />
+</head>
+<body>
+
+<nav class="nav">
+  <a class="nav-logo" href="/">DeepProvenance</a>
+  <div class="nav-links"><a href="/">Analyze</a><a href="/about">Methodology</a></div>
+</nav>
+
+<div class="page">
+  <div class="about-hero">
+    <h1 class="about-title">Detection <span style="color:var(--cyan)">Methodology</span></h1>
+    <p class="about-sub">
+      Five independent deep learning modules, each targeting a unique
+      forensic signal invisible to the human eye.
+    </p>
+  </div>
+
+  <!-- Architecture Diagram -->
+  <div class="arch-section">
+    <div style="font-family:var(--mono);font-size:0.65rem;letter-spacing:2px;color:var(--cyan);text-transform:uppercase;margin-bottom:1.5rem;">Pipeline Architecture</div>
+    <svg viewBox="0 0 900 260" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:900px;display:block;margin:0 auto;">
+      <defs>
+        <marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+          <path d="M0,0 L8,3 L0,6 Z" fill="#2c2c3e"/>
+        </marker>
+      </defs>
+
+      <!-- Input -->
+      <rect x="20" y="100" width="100" height="60" rx="6" fill="#12121e" stroke="#2c2c3e" stroke-width="1.5"/>
+      <text x="70" y="128" text-anchor="middle" fill="#e0e0e0" font-size="10" font-family="monospace">INPUT</text>
+      <text x="70" y="144" text-anchor="middle" fill="#8e8e93" font-size="8" font-family="monospace">Image/Video</text>
+
+      <!-- Arrows from input -->
+      <line x1="120" y1="130" x2="155" y2="90"  stroke="#2c2c3e" stroke-width="1.5" marker-end="url(#arrow)"/>
+      <line x1="120" y1="130" x2="155" y2="130" stroke="#2c2c3e" stroke-width="1.5" marker-end="url(#arrow)"/>
+      <line x1="120" y1="130" x2="155" y2="170" stroke="#2c2c3e" stroke-width="1.5" marker-end="url(#arrow)"/>
+      <line x1="120" y1="130" x2="155" y2="210" stroke="#2c2c3e" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+      <!-- M1 -->
+      <rect x="158" y="60" width="130" height="50" rx="6" fill="#0d1a1a" stroke="#00f5ff" stroke-width="1.5"/>
+      <text x="223" y="81" text-anchor="middle" fill="#00f5ff" font-size="9" font-family="monospace" font-weight="bold">MODULE 1</text>
+      <text x="223" y="97" text-anchor="middle" fill="#8e8e93" font-size="7.5" font-family="monospace">Dual-Stream CNN</text>
+      <text x="223" y="108" text-anchor="middle" fill="#8e8e93" font-size="7.5" font-family="monospace">+ FFT Forensics</text>
+
+      <!-- M2 -->
+      <rect x="158" y="105" width="130" height="50" rx="6" fill="#1a0d0d" stroke="#ff2d55" stroke-width="1.5"/>
+      <text x="223" y="126" text-anchor="middle" fill="#ff2d55" font-size="9" font-family="monospace" font-weight="bold">MODULE 2</text>
+      <text x="223" y="142" text-anchor="middle" fill="#8e8e93" font-size="7.5" font-family="monospace">ELA + U-Net</text>
+      <text x="223" y="153" text-anchor="middle" fill="#8e8e93" font-size="7.5" font-family="monospace">Localization</text>
+
+      <!-- M3 -->
+      <rect x="158" y="150" width="130" height="50" rx="6" fill="#1a1a0d" stroke="#ffd60a" stroke-width="1.5"/>
+      <text x="223" y="171" text-anchor="middle" fill="#ffd60a" font-size="9" font-family="monospace" font-weight="bold">MODULE 3</text>
+      <text x="223" y="187" text-anchor="middle" fill="#8e8e93" font-size="7.5" font-family="monospace">Contrastive</text>
+      <text x="223" y="198" text-anchor="middle" fill="#8e8e93" font-size="7.5" font-family="monospace">Fingerprint (SimCLR)</text>
+
+      <!-- M4 -->
+      <rect x="158" y="195" width="130" height="50" rx="6" fill="#0d1a12" stroke="#32d74b" stroke-width="1.5"/>
+      <text x="223" y="216" text-anchor="middle" fill="#32d74b" font-size="9" font-family="monospace" font-weight="bold">MODULE 4</text>
+      <text x="223" y="232" text-anchor="middle" fill="#8e8e93" font-size="7.5" font-family="monospace">Temporal LSTM</text>
+      <text x="223" y="243" text-anchor="middle" fill="#8e8e93" font-size="7.5" font-family="monospace">(Video only)</text>
+
+      <!-- Arrows to fusion -->
+      <line x1="288" y1="85"  x2="470" y2="125" stroke="#2c2c3e" stroke-width="1.5" marker-end="url(#arrow)"/>
+      <line x1="288" y1="130" x2="470" y2="130" stroke="#2c2c3e" stroke-width="1.5" marker-end="url(#arrow)"/>
+      <line x1="288" y1="175" x2="470" y2="135" stroke="#2c2c3e" stroke-width="1.5" marker-end="url(#arrow)"/>
+      <line x1="288" y1="220" x2="470" y2="140" stroke="#2c2c3e" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+      <!-- M5 / EXIF -->
+      <rect x="340" y="60" width="120" height="50" rx="6" fill="#12120d" stroke="#ff9f0a" stroke-width="1.5"/>
+      <text x="400" y="80" text-anchor="middle" fill="#ff9f0a" font-size="9" font-family="monospace" font-weight="bold">MODULE 5</text>
+      <text x="400" y="96" text-anchor="middle" fill="#8e8e93" font-size="7.5" font-family="monospace">Grad-CAM++ +</text>
+      <text x="400" y="107" text-anchor="middle" fill="#8e8e93" font-size="7.5" font-family="monospace">EXIF Analysis</text>
+      <line x1="460" y1="85"  x2="470" y2="120" stroke="#2c2c3e" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+      <!-- Fusion -->
+      <rect x="473" y="100" width="130" height="60" rx="6" fill="#0a0a1a" stroke="#00f5ff" stroke-width="2"/>
+      <text x="538" y="127" text-anchor="middle" fill="#00f5ff" font-size="10" font-family="monospace" font-weight="bold">SCORE FUSION</text>
+      <text x="538" y="143" text-anchor="middle" fill="#8e8e93" font-size="8" font-family="monospace">Weighted Ensemble</text>
+      <text x="538" y="154" text-anchor="middle" fill="#8e8e93" font-size="8" font-family="monospace">0–100 Auth Score</text>
+
+      <!-- Arrow to output -->
+      <line x1="603" y1="130" x2="680" y2="130" stroke="#00f5ff" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+      <!-- Output -->
+      <rect x="683" y="95" width="130" height="70" rx="6" fill="#12121e" stroke="#2c2c3e" stroke-width="1.5"/>
+      <text x="748" y="121" text-anchor="middle" fill="#e0e0e0" font-size="10" font-family="monospace">VERDICT</text>
+      <text x="748" y="137" text-anchor="middle" fill="#32d74b" font-size="9" font-family="monospace">✓ AUTHENTIC</text>
+      <text x="748" y="149" text-anchor="middle" fill="#ff9f0a" font-size="9" font-family="monospace">⚠ SUSPICIOUS</text>
+      <text x="748" y="161" text-anchor="middle" fill="#ff2d55" font-size="9" font-family="monospace">✗ FAKE</text>
+    </svg>
+  </div>
+
+  <!-- Module Cards -->
+  <div class="modules-grid">
+
+    <div class="module-card">
+      <div class="module-num">Module 01 — Member 1</div>
+      <div class="module-name" style="color:var(--cyan);">Dual-Stream CNN + Frequency Forensics</div>
+      <p class="module-desc">
+        Two parallel streams analyze the same image: <strong>Stream A</strong> uses EfficientNet-B4
+        on pixel RGB features, while <strong>Stream B</strong> applies a custom CNN to the
+        FFT magnitude spectrum. AI generators leave periodic grid artifacts in frequency space
+        invisible to humans but detectable by the frequency CNN. An attention-weighted fusion
+        layer dynamically balances both streams per sample.
+      </p>
+      <span class="module-tag">EfficientNet-B4</span>
+      <span class="module-tag">FFT</span>
+      <span class="module-tag">Attention Fusion</span>
+      <span class="module-tag">3-class</span>
+    </div>
+
+    <div class="module-card">
+      <div class="module-num">Module 02 — Member 2</div>
+      <div class="module-name" style="color:var(--red);">ELA + U-Net Localization</div>
+      <p class="module-desc">
+        Error Level Analysis reveals JPEG compression inconsistencies — manipulated regions
+        retain higher error levels after re-compression. A <strong>6-channel U-Net</strong>
+        (RGB + ELA, both 3 channels) with a ResNet-34 encoder produces a pixel-level binary
+        mask identifying tampered regions. Combined BCE + Dice loss handles class imbalance.
+      </p>
+      <span class="module-tag">Error Level Analysis</span>
+      <span class="module-tag">6-channel U-Net</span>
+      <span class="module-tag">ResNet-34</span>
+      <span class="module-tag">Segmentation</span>
+    </div>
+
+    <div class="module-card">
+      <div class="module-num">Module 03 — Member 3</div>
+      <div class="module-name" style="color:var(--yellow);">Contrastive GAN Fingerprint Attribution</div>
+      <p class="module-desc">
+        Goes beyond binary detection: <strong>SimCLR contrastive learning</strong> trains a
+        ResNet-50 encoder to cluster images from the same generator in a 128-dim embedding space.
+        NT-Xent loss pulls augmented views of the same image together and pushes different
+        generators apart. At inference, k-NN on the embedding bank attributes the likely generator
+        (StyleGAN2, Stable Diffusion, DALL-E, Real).
+      </p>
+      <span class="module-tag">SimCLR</span>
+      <span class="module-tag">NT-Xent Loss</span>
+      <span class="module-tag">ResNet-50</span>
+      <span class="module-tag">k-NN Attribution</span>
+    </div>
+
+    <div class="module-card">
+      <div class="module-num">Module 04 — Member 4</div>
+      <div class="module-name" style="color:var(--green);">Temporal LSTM Video Deepfake Detector</div>
+      <p class="module-desc">
+        For videos, temporal consistency matters. Real optical flow is smooth; deepfake videos
+        break it around manipulated regions. A <strong>bidirectional LSTM with temporal attention</strong>
+        processes sequences of per-frame features: authenticity score, Farneback optical flow
+        magnitude, flow inconsistency, edge density, and brightness variance. Attention weights
+        identify suspicious timestamps.
+      </p>
+      <span class="module-tag">Bidirectional LSTM</span>
+      <span class="module-tag">Farneback Optical Flow</span>
+      <span class="module-tag">Temporal Attention</span>
+      <span class="module-tag">FaceForensics++</span>
+    </div>
+
+    <div class="module-card">
+      <div class="module-num">Module 05 — Member 5</div>
+      <div class="module-name" style="color:var(--orange);">Explainability + Multi-Evidence Fusion</div>
+      <p class="module-desc">
+        <strong>Grad-CAM++</strong> (implemented from scratch using second-order gradients)
+        visualizes which image regions drove the classifier decision.
+        EXIF forensics detects AI software signatures, missing camera metadata, and timestamp
+        inconsistencies. A weighted ensemble fuses all module scores into a single
+        0–100 Authenticity Score with a self-contained HTML forensic report.
+      </p>
+      <span class="module-tag">Grad-CAM++</span>
+      <span class="module-tag">EXIF Forensics</span>
+      <span class="module-tag">Score Fusion</span>
+      <span class="module-tag">HTML Report</span>
+    </div>
+
+  </div>
+
+  <!-- Unique Contributions -->
+  <div class="card">
+    <div class="card-title">⚡ What Makes This Unique</div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1.5rem;">
+      <div>
+        <div style="color:var(--cyan);font-family:var(--mono);font-size:0.75rem;margin-bottom:0.4rem;">FREQUENCY FORENSICS</div>
+        <p style="font-size:0.8rem;color:var(--muted);line-height:1.7;">GAN upsampling creates periodic grid artifacts in the FFT spectrum. We explicitly analyze this — not just pixel patterns.</p>
+      </div>
+      <div>
+        <div style="color:var(--cyan);font-family:var(--mono);font-size:0.75rem;margin-bottom:0.4rem;">CONTRASTIVE ATTRIBUTION</div>
+        <p style="font-size:0.8rem;color:var(--muted);line-height:1.7;">We don't just say real/fake — we attribute WHICH generator created it using contrastive embeddings, not a classifier.</p>
+      </div>
+      <div>
+        <div style="color:var(--cyan);font-family:var(--mono);font-size:0.75rem;margin-bottom:0.4rem;">TEMPORAL FLOW FORENSICS</div>
+        <p style="font-size:0.8rem;color:var(--muted);line-height:1.7;">Optical flow inconsistency as a forgery signal for video — a technique from video forensics research, not typical course projects.</p>
+      </div>
+      <div>
+        <div style="color:var(--cyan);font-family:var(--mono);font-size:0.75rem;margin-bottom:0.4rem;">6-CHANNEL SEGMENTATION</div>
+        <p style="font-size:0.8rem;color:var(--muted);line-height:1.7;">Combining RGB + ELA as a 6-channel U-Net input enables pixel-level localization that single-stream classifiers can't do.</p>
+      </div>
+      <div>
+        <div style="color:var(--cyan);font-family:var(--mono);font-size:0.75rem;margin-bottom:0.4rem;">MULTI-EVIDENCE FUSION</div>
+        <p style="font-size:0.8rem;color:var(--muted);line-height:1.7;">Final score is a learned weighted ensemble of 4 independent forensic signals — not a single model output.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer class="footer">
+  DeepProvenance v1.0 — Deep Learning Platform for Media Authenticity Detection
+</footer>
+
+</body>
+</html>

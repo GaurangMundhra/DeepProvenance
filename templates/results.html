@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Results — DeepProvenance</title>
+  <link rel="stylesheet" href="/static/css/style.css" />
+</head>
+<body>
+
+<nav class="nav">
+  <a class="nav-logo" href="/">DeepProvenance</a>
+  <div class="nav-links"><a href="/">New Analysis</a><a href="/about">Methodology</a></div>
+</nav>
+
+<div class="page">
+  <!-- Loading skeleton shown until JS populates -->
+  <div id="loading-state" style="text-align:center;padding:5rem 0;">
+    <div style="font-family:var(--mono);color:var(--muted);font-size:0.8rem;letter-spacing:1px;">Loading results...</div>
+  </div>
+
+  <div id="results-content" style="display:none;">
+    <!-- Header -->
+    <div class="results-header">
+      <div>
+        <div class="results-title">Forensic Analysis Report</div>
+        <div id="result-file" style="font-size:0.85rem;color:var(--muted);margin-top:0.3rem;"></div>
+      </div>
+      <div style="display:flex;gap:0.8rem;align-items:center;flex-wrap:wrap;">
+        <a id="btn-view-report" class="btn-download" href="#" target="_blank">View Full Report</a>
+        <a id="btn-download-report" class="btn-download" href="#" download>Download Report</a>
+        <a class="btn-download" href="/" style="border-color:var(--muted);color:var(--muted);">New Analysis</a>
+      </div>
+    </div>
+
+    <!-- Score Gauge -->
+    <div class="score-section">
+      <div class="gauge-wrap">
+        <svg width="160" height="160" viewBox="0 0 160 160">
+          <!-- Background ring -->
+          <circle cx="80" cy="80" r="65" fill="none" stroke="#1e1e30" stroke-width="12"/>
+          <!-- Score ring -->
+          <circle id="gauge-ring" class="gauge-ring" cx="80" cy="80" r="65"
+            fill="none" stroke="#00f5ff" stroke-width="12"
+            stroke-linecap="round"
+            stroke-dasharray="408.41"
+            stroke-dashoffset="408.41"
+            style="transition: stroke-dashoffset 1.2s ease-out, stroke 0.5s;"/>
+        </svg>
+        <div class="gauge-score-label">
+          <div id="gauge-value" class="gauge-value">--</div>
+          <div class="gauge-sub">/ 100</div>
+        </div>
+      </div>
+
+      <div class="verdict-info">
+        <div id="verdict-badge" class="verdict-badge badge-orange">ANALYZING...</div>
+        <div class="verdict-detail">
+          <div id="classifier-label" style="font-size:1rem;font-weight:600;margin-bottom:0.8rem;"></div>
+          <div class="prob-bars" id="prob-bars"></div>
+        </div>
+        <div id="reasoning-text" style="font-family:var(--mono);font-size:0.72rem;color:var(--muted);margin-top:1rem;line-height:1.8;"></div>
+      </div>
+    </div>
+
+    <!-- Component Scores -->
+    <div class="card">
+      <div class="card-title">📊 Module Component Scores</div>
+      <div class="comp-grid" id="comp-grid"></div>
+    </div>
+
+    <!-- Visual Evidence -->
+    <div class="card">
+      <div class="card-title">🔬 Visual Forensic Evidence</div>
+      <div class="img-grid" id="img-grid">
+        <div style="color:var(--muted);font-size:0.82rem;">Loading visual evidence...</div>
+      </div>
+    </div>
+
+    <!-- Attribution -->
+    <div class="card" id="attr-card" style="display:none;">
+      <div class="card-title">🔍 Generator Attribution</div>
+      <div id="attr-result" style="margin-bottom:1rem;font-family:var(--mono);font-size:0.85rem;"></div>
+      <div id="attr-bars"></div>
+      <div style="margin-top:1rem;" id="tsne-plot"></div>
+    </div>
+
+    <!-- Video Timeline -->
+    <div class="card" id="video-card" style="display:none;">
+      <div class="card-title">📹 Video Temporal Analysis</div>
+      <div id="video-stats" style="font-family:var(--mono);font-size:0.8rem;color:var(--muted);margin-bottom:1rem;"></div>
+      <div id="timeline-img"></div>
+    </div>
+
+    <!-- EXIF Metadata -->
+    <div class="card" id="exif-card" style="display:none;">
+      <div class="card-title">📋 EXIF Metadata Analysis</div>
+      <div id="exif-summary" style="font-size:0.82rem;color:var(--muted);margin-bottom:1rem;"></div>
+      <div id="exif-anomalies"></div>
+    </div>
+
+    <!-- Elapsed -->
+    <div style="text-align:center;font-family:var(--mono);font-size:0.7rem;color:var(--muted);margin-top:1rem;">
+      Analysis completed in <span id="elapsed-time">--</span>s
+    </div>
+  </div>
+</div>
+
+<footer class="footer">
+  DeepProvenance v1.0 — Local analysis, no external data transmission.
+</footer>
+
+<script src="/static/js/results.js"></script>
+<script>
+  // Pass analysis ID to results.js
+  const ANALYSIS_ID = "{{ analysis_id }}";
+  document.addEventListener('DOMContentLoaded', () => loadResults(ANALYSIS_ID));
+</script>
+</body>
+</html>

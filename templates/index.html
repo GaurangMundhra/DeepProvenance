@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DeepProvenance — Media Authenticity Detection</title>
+  <meta name="description" content="Detect AI-generated, manipulated, or authentic media using deep learning forensics. Upload an image or video for analysis." />
+  <link rel="stylesheet" href="/static/css/style.css" />
+</head>
+<body>
+
+<nav class="nav">
+  <a class="nav-logo" href="/">DeepProvenance</a>
+  <div class="nav-links">
+    <a href="/">Analyze</a>
+    <a href="/about">Methodology</a>
+  </div>
+</nav>
+
+<div class="page">
+  <!-- Hero -->
+  <div class="hero">
+    <div class="hero-badge">Deep Learning Forensics Platform</div>
+    <h1 class="hero-title">
+      Uncover the Truth<br/>
+      Behind Every <span class="accent">Pixel</span>
+    </h1>
+    <p class="hero-tagline">
+      Multi-evidence AI forensics: frequency analysis, manipulation localization,
+      generator attribution, temporal consistency — all in one platform.
+    </p>
+  </div>
+
+  <!-- Upload Zone -->
+  <div id="upload-zone" class="upload-zone" role="button" aria-label="Upload media file">
+    <span class="upload-icon">🛡️</span>
+    <div class="upload-title">Drop image or video here</div>
+    <div class="upload-sub">or click to browse files</div>
+    <div class="upload-types">
+      <span class="type-badge image">JPG</span>
+      <span class="type-badge image">PNG</span>
+      <span class="type-badge image">WEBP</span>
+      <span class="type-badge video">MP4</span>
+      <span class="type-badge video">AVI</span>
+      <span class="type-badge video">MOV</span>
+    </div>
+    <input id="file-input" type="file" accept=".jpg,.jpeg,.png,.webp,.mp4,.avi,.mov" />
+  </div>
+
+  <!-- File Preview (hidden until file selected) -->
+  <div id="file-preview" class="file-preview" style="display:none;">
+    <span id="preview-icon" class="file-preview-icon">📄</span>
+    <div>
+      <div id="preview-name" class="file-preview-name"></div>
+      <div id="preview-size" class="file-preview-size"></div>
+    </div>
+    <button id="preview-remove" class="file-preview-remove" aria-label="Remove file">✕</button>
+  </div>
+
+  <!-- Error message -->
+  <div id="upload-error" style="display:none; text-align:center; color:var(--red); font-family:var(--mono); font-size:0.8rem; margin-bottom:1rem;"></div>
+
+  <!-- Analyze button -->
+  <button id="btn-analyze" class="btn-analyze" disabled>ANALYZE</button>
+
+  <!-- Stats strip -->
+  <div style="display:flex; justify-content:center; gap:3rem; margin-top:4rem; flex-wrap:wrap;">
+    <div style="text-align:center;">
+      <div style="font-family:var(--mono);font-size:1.8rem;font-weight:700;color:var(--cyan);">5</div>
+      <div style="font-size:0.75rem;color:var(--muted);margin-top:0.3rem;">Detection Modules</div>
+    </div>
+    <div style="text-align:center;">
+      <div style="font-family:var(--mono);font-size:1.8rem;font-weight:700;color:var(--cyan);">4</div>
+      <div style="font-size:0.75rem;color:var(--muted);margin-top:0.3rem;">AI Architectures</div>
+    </div>
+    <div style="text-align:center;">
+      <div style="font-family:var(--mono);font-size:1.8rem;font-weight:700;color:var(--cyan);">100%</div>
+      <div style="font-size:0.75rem;color:var(--muted);margin-top:0.3rem;">Local — No Cloud</div>
+    </div>
+    <div style="text-align:center;">
+      <div style="font-family:var(--mono);font-size:1.8rem;font-weight:700;color:var(--cyan);">&lt;30s</div>
+      <div style="font-size:0.75rem;color:var(--muted);margin-top:0.3rem;">Inference Time</div>
+    </div>
+  </div>
+</div>
+
+<footer class="footer">
+  DeepProvenance v1.0 — All analysis is performed locally. No data is transmitted externally.
+</footer>
+
+<script src="/static/js/main.js"></script>
+</body>
+</html>
